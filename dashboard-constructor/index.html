@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Конструктор дашборда</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="toolbar" role="banner">
+  <h1 class="toolbar__title"><span data-icon="logo" data-size="20"></span>dash.board</h1>
+  <span id="widget-count" class="badge" aria-live="polite" title="Количество виджетов">0</span>
+  <div class="toolbar__actions">
+    <button id="btn-add" class="btn btn--primary" aria-label="Добавить виджет"><span data-icon="plus" data-size="16"></span> Добавить виджет</button>
+    <button id="btn-reset" class="btn btn--danger" aria-label="Сбросить дашборд"><span data-icon="retry" data-size="15"></span> Сбросить</button>
+    <button id="btn-theme" class="btn btn--ghost" aria-pressed="false" aria-label="Переключить тему"></button>
+  </div>
+</header>
+
+<main class="layout">
+  <section id="empty-state" class="empty" aria-label="Пустой дашборд">
+    <span class="empty__icon" aria-hidden="true" data-icon="empty" data-size="56"></span>
+    <h2 class="empty__title">Здесь пока пусто</h2>
+    <p class="empty__text">Добавьте первый виджет, чтобы начать работу с дешбордом.</p>
+    <button id="btn-add-empty" class="btn btn--primary"><span data-icon="plus" data-size="16"></span> Добавить первый виджет</button>
+  </section>
+
+  <section id="board" class="board" aria-label="Панель виджетов"></section>
+</main>
+
+<div id="modal-root"></div>
+<div id="toast-root" role="status" aria-live="polite"></div>
+
+<script src="js/main.js" type="module"></script>
+</body>
+</html>

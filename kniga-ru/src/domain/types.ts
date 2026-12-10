@@ -5,23 +5,23 @@
 
 export interface Book {
   /** Стабильный идентификатор книги, используется в ссылках и корзине. */
-  id: string;
-  title: string;
-  author: string;
-  description: string;
+  readonly id: string;
+  readonly title: string;
+  readonly author: string;
+  readonly description: string;
   /** Цена в рублях, целое число. */
-  price: number;
+  readonly price: number;
   /** Прежняя цена, если книга со скидкой; отдельного поля скидки нет. */
-  oldPrice: number | null;
-  genres: string[];
+  readonly oldPrice: number | null;
+  readonly genres: readonly string[];
   /** Рейтинг от 0 до 5 с шагом 0.1. */
-  rating: number;
-  inStock: boolean;
-  pages: number;
+  readonly rating: number;
+  readonly inStock: boolean;
+  readonly pages: number;
   /** Год издания. */
-  year: number;
+  readonly year: number;
   /** Локальный путь к обложке либо цвет-заглушка. */
-  cover: string;
+  readonly cover: string;
 }
 
 /** Строка корзины так, как она лежит в localStorage: только идентификатор и количество. */

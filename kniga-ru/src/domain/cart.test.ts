@@ -60,13 +60,18 @@ describe('clampQuantity', () => {
 
 describe('операции над сохранённой корзиной', () => {
   it('добавление новой книги создаёт строку', () => {
-    expect(addToCart([], 'mumu', 2)).toEqual([{ productId: 'mumu', quantity: 2 }]);
+    expect(addToCart([], 'mumu', 2, catalog)).toEqual([{ productId: 'mumu', quantity: 2 }]);
   });
 
   it('повторное добавление складывает количество и не выходит за 10', () => {
     const cart: PersistedCart = [{ productId: 'mumu', quantity: 3 }];
-    expect(addToCart(cart, 'mumu', 2)).toEqual([{ productId: 'mumu', quantity: 5 }]);
-    expect(addToCart(cart, 'mumu', 9)).toEqual([{ productId: 'mumu', quantity: MAX_QUANTITY }]);
+    expect(addToCart(cart, 'mumu', 2, catalog)).toEqual([{ productId: 'mumu', quantity: 5 }]);
+    expect(addToCart(cart, 'mumu', 9, catalog)).toEqual([{ productId: 'mumu', quantity: MAX_QUANTITY }]);
+  });
+
+  it('книги нет в наличии или её нет в каталоге — строка не появляется', () => {
+    expect(addToCart([], '451-gradient', 1, catalog)).toEqual([]);
+    expect(addToCart([], 'net-takoi', 1, catalog)).toEqual([]);
   });
 
   it('изменение и удаление строк', () => {
@@ -84,7 +89,7 @@ describe('операции над сохранённой корзиной', () =
 
   it('исходная корзина не меняется', () => {
     const cart: PersistedCart = [{ productId: 'mumu', quantity: 2 }];
-    addToCart(cart, 'mumu', 1);
+    addToCart(cart, 'mumu', 1, catalog);
     setQuantity(cart, 'mumu', 9);
     removeLine(cart, 'mumu');
     expect(cart).toEqual([{ productId: 'mumu', quantity: 2 }]);

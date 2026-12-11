@@ -25,8 +25,19 @@ export function clampQuantity(quantity: number): number {
   return Math.min(MAX_QUANTITY, Math.max(MIN_QUANTITY, rounded));
 }
 
-/** Кнопка «в корзину»: книга в наличии, строки с одинаковым id склеиваются. */
-export function addToCart(cart: PersistedCart, productId: string, quantity: number): PersistedCart {
+/** Кнопка «в корзину»: только книга в наличии, строки с одинаковым id склеиваются. */
+export function addToCart(
+  cart: PersistedCart,
+  productId: string,
+  quantity: number,
+  catalog: readonly Book[],
+): PersistedCart {
+  const product = catalog.find((book) => book.id === productId);
+  // Нет книги в каталоге или её сняли с продажи — корзина не меняется.
+  if (product?.inStock !== true) {
+    return cart;
+  }
+
   const existing = cart.find((line) => line.productId === productId);
   if (existing === undefined) {
     return [...cart, { productId, quantity: clampQuantity(quantity) }];

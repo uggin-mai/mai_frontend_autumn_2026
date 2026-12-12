@@ -21,11 +21,27 @@ export type CheckoutField = keyof CheckoutForm;
 
 export type CheckoutErrors = Partial<Record<CheckoutField, string>>;
 
+/** Порядок обхода полей: по нему же определяется, какое поле показать первым. */
+export const CHECKOUT_FIELDS: readonly CheckoutField[] = [
+  'fullName',
+  'email',
+  'phone',
+  'delivery',
+  'city',
+  'address',
+  'comment',
+];
+
 export const NAME_MIN = 2;
 export const NAME_MAX = 60;
 export const CITY_MAX = 120;
 export const ADDRESS_MAX = 240;
 export const COMMENT_MAX = 300;
+
+/** Одно изменённое поле → новая форма; исходный объект остаётся как был. */
+export function withField(form: CheckoutForm, field: CheckoutField, value: string): CheckoutForm {
+  return { ...form, [field]: value };
+}
 
 /** Пустая форма — начальное состояние страницы оформления. */
 export function emptyCheckoutForm(delivery: DeliveryMethod = 'pickup'): CheckoutForm {
@@ -98,6 +114,11 @@ export function validateCheckout(form: CheckoutForm): CheckoutErrors {
   }
 
   return errors;
+}
+
+/** Первое поле с ошибкой — его и показывают пользователю при отправке. */
+export function firstInvalidField(errors: CheckoutErrors): CheckoutField | undefined {
+  return CHECKOUT_FIELDS.find((field) => errors[field] !== undefined);
 }
 
 export function isCheckoutValid(form: CheckoutForm): boolean {

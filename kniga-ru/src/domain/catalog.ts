@@ -61,7 +61,8 @@ export function normalizeText(value: string): string {
     .trim();
 }
 
-function normalizeSortKey(value: string): SortKey | null {
+/** Строка из URL или из select → ключ сортировки, чужое значение — null. */
+export function normalizeSortKey(value: string): SortKey | null {
   const match = SORT_OPTIONS.find((option) => option.key === value);
   return match === undefined ? null : match.key;
 }
@@ -92,7 +93,7 @@ export function parseFilters(params: URLSearchParams): CatalogFilters {
   const priceMax = priceMaxRaw !== null && priceMin !== null && priceMaxRaw < priceMin ? priceMin : priceMaxRaw;
 
   return {
-    query: normalizeText(params.get(PARAM_QUERY) ?? ''),
+    query: (params.get(PARAM_QUERY) ?? '').trim(),
     genres: genreSet,
     priceMin,
     priceMax,

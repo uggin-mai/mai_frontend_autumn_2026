@@ -47,8 +47,26 @@ export function addToCart(
   );
 }
 
-export function setQuantity(cart: PersistedCart, productId: string, quantity: number): PersistedCart {
-  return cart.map((line) => (line.productId === productId ? { ...line, quantity: clampQuantity(quantity) } : line));
+/**
+ * Изменение количества в корзине. У книги в наличии потолок — MAX_QUANTITY,
+ * у снятой с продажи строки потолок — то количество, что уже лежит: увеличить
+ * её нельзя, уменьшить можно.
+ */
+export function setQuantity(
+  cart: PersistedCart,
+  productId: string,
+  quantity: number,
+  catalog: readonly Book[],
+): PersistedCart {
+  const inStock = catalog.find((book) => book.id === productId)?.inStock === true;
+  return cart.map((line) => {
+    if (line.productId !== productId) {
+      return line;
+    }
+    const wanted = clampQuantity(quantity);
+    const limit = inStock ? MAX_QUANTITY : Math.min(line.quantity, MAX_QUANTITY);
+    return { ...line, quantity: Math.min(wanted, limit) };
+  });
 }
 
 export function removeLine(cart: PersistedCart, productId: string): PersistedCart {

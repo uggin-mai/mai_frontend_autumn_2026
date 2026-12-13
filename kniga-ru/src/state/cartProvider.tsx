@@ -35,7 +35,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         apply(addToCart(persisted, productId, quantity, catalog));
       },
       changeQuantity: (productId: string, quantity: number) => {
-        apply(setQuantity(persisted, productId, quantity));
+        apply(setQuantity(persisted, productId, quantity, catalog));
       },
       remove: (productId: string) => {
         apply(removeLine(persisted, productId));

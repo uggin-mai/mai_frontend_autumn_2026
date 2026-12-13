@@ -79,18 +79,24 @@ describe('операции над сохранённой корзиной', () =
       { productId: 'mumu', quantity: 2 },
       { productId: 'sapiens', quantity: 1 },
     ];
-    expect(setQuantity(cart, 'sapiens', 4)).toEqual([
+    expect(setQuantity(cart, 'sapiens', 4, catalog)).toEqual([
       { productId: 'mumu', quantity: 2 },
       { productId: 'sapiens', quantity: 4 },
     ]);
-    expect(setQuantity(cart, 'net-takoi', 4)).toEqual(cart);
+    expect(setQuantity(cart, 'net-takoi', 4, catalog)).toEqual(cart);
     expect(removeLine(cart, 'mumu')).toEqual([{ productId: 'sapiens', quantity: 1 }]);
+  });
+
+  it('снятая с продажи строка не растёт, но может уменьшиться', () => {
+    const cart: PersistedCart = [{ productId: '451-gradient', quantity: 2 }];
+    expect(setQuantity(cart, '451-gradient', 5, catalog)).toEqual(cart);
+    expect(setQuantity(cart, '451-gradient', 1, catalog)).toEqual([{ productId: '451-gradient', quantity: 1 }]);
   });
 
   it('исходная корзина не меняется', () => {
     const cart: PersistedCart = [{ productId: 'mumu', quantity: 2 }];
     addToCart(cart, 'mumu', 1, catalog);
-    setQuantity(cart, 'mumu', 9);
+    setQuantity(cart, 'mumu', 9, catalog);
     removeLine(cart, 'mumu');
     expect(cart).toEqual([{ productId: 'mumu', quantity: 2 }]);
   });

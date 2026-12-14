@@ -2,7 +2,7 @@ import { discountPercent, formatRub, listPrice, unitPrice } from '../domain/mone
 import type { Book } from '../domain/types';
 
 /**
- * Цена: текущая, а при скидке — прежняя цена и размер скидки в процентах.
+ * Цена: текущая, а при скидке - прежняя цена и размер скидки в процентах.
  * Скидка нигде не хранится, она считается из oldPrice и price здесь же.
  */
 export function Price({ book, size = 'medium' }: { book: Book; size?: 'medium' | 'large' }) {

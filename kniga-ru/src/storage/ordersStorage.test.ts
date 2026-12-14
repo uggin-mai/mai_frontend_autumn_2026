@@ -30,7 +30,7 @@ function orderWith(customer: Partial<Order['customer']>): Order {
 }
 
 describe('хранилище заказов', () => {
-  it('пустое хранилище — пустая история', () => {
+  it('пустое хранилище - пустая история', () => {
     expect(loadOrders(createMemoryStore())).toEqual([]);
   });
 

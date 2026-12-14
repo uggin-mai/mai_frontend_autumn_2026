@@ -10,7 +10,7 @@ interface CatalogFiltersProps {
 
 /**
  * Поиск, фильтры и сортировка каталога. Значения приходят из query-параметров
- * URL, а каждое изменение уходит обратно в URL — страница и кнопка «Назад»
+ * URL, а каждое изменение уходит обратно в URL - страница и кнопка «Назад»
  * восстанавливают тот же список.
  */
 export function CatalogFiltersForm({ filters, found, total, onPatch, onReset }: CatalogFiltersProps) {

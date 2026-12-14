@@ -64,7 +64,7 @@ describe('buildOrder', () => {
     expect(order.total).toBe(690 * 2 + 260);
   });
 
-  it('пустая корзина — заказ не собирается', () => {
+  it('пустая корзина - заказ не собирается', () => {
     expect(() => buildOrder(draft({ lines: [] }))).toThrow(/пуст/);
   });
 

@@ -53,7 +53,7 @@ describe('clampQuantity', () => {
     expect(clampQuantity(2.6)).toBe(3);
   });
 
-  it('выбор количества на странице товара — это 1..10', () => {
+  it('выбор количества на странице товара - это 1..10', () => {
     expect(QUANTITY_CHOICES).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   });
 });
@@ -69,7 +69,7 @@ describe('операции над сохранённой корзиной', () =
     expect(addToCart(cart, 'mumu', 9, catalog)).toEqual([{ productId: 'mumu', quantity: MAX_QUANTITY }]);
   });
 
-  it('книги нет в наличии или её нет в каталоге — строка не появляется', () => {
+  it('книги нет в наличии или её нет в каталоге - строка не появляется', () => {
     expect(addToCart([], '451-gradient', 1, catalog)).toEqual([]);
     expect(addToCart([], 'net-takoi', 1, catalog)).toEqual([]);
   });
@@ -118,7 +118,7 @@ describe('toCartLines', () => {
 });
 
 describe('итоги корзины', () => {
-  it('скидка считается от oldPrice, к оплате — текущая цена', () => {
+  it('скидка считается от oldPrice, к оплате - текущая цена', () => {
     const totals = computeTotals([line(mumu, 2), line(sapiens, 1)]);
     expect(totals).toEqual({
       units: 3,
@@ -145,7 +145,7 @@ describe('итоги корзины', () => {
 });
 
 describe('можно ли оформить заказ', () => {
-  it('пустая корзина — нельзя', () => {
+  it('пустая корзина - нельзя', () => {
     expect(canCheckout([])).toBe(false);
   });
 

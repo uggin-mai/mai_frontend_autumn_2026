@@ -7,7 +7,7 @@ import { useDocumentTitle } from '../ui/useDocumentTitle';
 import { formatDateTime } from '../ui/datetime';
 import { EmptyState } from '../components/EmptyState';
 
-/** История заказов этого браузера: свежие наверху, каждый — ссылкой на страницу заказа. */
+/** История заказов этого браузера: свежие наверху, каждый - ссылкой на страницу заказа. */
 export function OrdersPage() {
   const { orders } = useOrders();
   useDocumentTitle('История заказов');
@@ -33,7 +33,7 @@ export function OrdersPage() {
       <header className="page__head">
         <h1 className="page__title">История заказов</h1>
         <p className="page__lead">
-          Заказов: {history.length}. История лежит в этом браузере, очистка сайта стирает её.
+          Заказов: {history.length}. История лежит только в этом браузере, заходите к нам почаще, чтобы точно её не потерять.
         </p>
       </header>
 

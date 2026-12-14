@@ -79,7 +79,7 @@ describe('validateCheckout', () => {
     ).toEqual({});
   });
 
-  it('имя ограничено длиной, комментарий — длиной и необязательный', () => {
+  it('имя ограничено длиной, комментарий - длиной и необязательный', () => {
     expect(validateCheckout(form({ fullName: 'А' })).fullName).toBeDefined();
     expect(validateCheckout(form({ fullName: 'А'.repeat(61) })).fullName).toBeDefined();
     expect(validateCheckout(form({ comment: 'Хочу, чтобы книга приехала до праздника.' }))).toEqual({});

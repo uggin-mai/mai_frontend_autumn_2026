@@ -38,7 +38,7 @@ export function OrdersProvider({ children }: { children: ReactNode }) {
   return <OrdersContext.Provider value={value}>{children}</OrdersContext.Provider>;
 }
 
-/** Идентификатор заказа: crypto.randomUUID, а если его нет — читаемая запасная строка. */
+/** Идентификатор заказа: crypto.randomUUID, а если его нет - читаемая запасная строка. */
 function createOrderId(): string {
   if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) {
     return crypto.randomUUID();

@@ -1,40 +1,22 @@
+/* Палитра ivi: Magenta/Red #F30745, Dark Charcoal #100E19, Signal White #FFFFFF, Soft Pink #FFBCCE */
 :root {
-  color-scheme: light dark;
-  --bg: #f7f6f3;
-  --surface: #ffffff;
-  --surface-alt: #f1eee8;
-  --fg: #1f1b16;
-  --muted: #6b645b;
-  --border: #dcd6cc;
-  --accent: #9d3b27;
-  --accent-hover: #86311f;
+  color-scheme: dark;
+  --bg: #100e19;
+  --surface: #1b1826;
+  --surface-alt: #262133;
+  --fg: #ffffff;
+  --muted: #ffbcce;
+  --border: #35304a;
+  --accent: #f30745;
+  --accent-hover: #ff2964;
   --accent-fg: #ffffff;
-  --danger: #a01e1e;
-  --warning: #8a5a12;
-  --warning-bg: #fdf4e3;
-  --success: #1e6b3a;
-  --success-bg: #eaf6ee;
+  --danger: #ff4d6d;
+  --warning: #ffbcce;
+  --warning-bg: #2b1220;
+  --success: #6ed49a;
+  --success-bg: #12261b;
   --radius: 10px;
-  --shadow: 0 1px 2px rgb(31 27 22 / 8%);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #191713;
-    --surface: #221f1a;
-    --surface-alt: #2b2721;
-    --fg: #f2ede5;
-    --muted: #a89f92;
-    --border: #3d372f;
-    --accent: #e07a5f;
-    --accent-hover: #eb8f77;
-    --accent-fg: #1b1613;
-    --danger: #f0a3a3;
-    --warning: #e3bd7a;
-    --warning-bg: #33290f;
-    --success: #93d3a8;
-    --success-bg: #16281c;
-  }
+  --shadow: 0 1px 2px rgb(0 0 0 / 45%);
 }
 
 * {
@@ -45,7 +27,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font: 16px/1.5 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  font: 16px/1.5 'Segoe UI', 'Segoe UI Web (West European)', 'Segoe UI Variable', system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 

@@ -31,7 +31,7 @@ export function CartLineRow({ line, onQuantity, onRemove }: CartLineRowProps) {
         <p className="cart__author">{product.author}</p>
         {outOfStock && (
           <p className="cart__warning">
-            Книги нет в наличии — удалите позицию, чтобы оформить заказ
+            Книги нет в наличии - удалите позицию, чтобы оформить заказ
           </p>
         )}
       </div>

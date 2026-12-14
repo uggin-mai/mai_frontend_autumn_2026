@@ -43,7 +43,7 @@ export function withField(form: CheckoutForm, field: CheckoutField, value: strin
   return { ...form, [field]: value };
 }
 
-/** Пустая форма — начальное состояние страницы оформления. */
+/** Пустая форма - начальное состояние страницы оформления. */
 export function emptyCheckoutForm(delivery: DeliveryMethod = 'pickup'): CheckoutForm {
   return { fullName: '', email: '', phone: '', delivery, city: '', address: '', comment: '' };
 }
@@ -88,12 +88,12 @@ function checkLength(value: string, min: number, max: number): boolean {
   return length >= min && length <= max;
 }
 
-/** Проверка всей формы. Ключа в результате нет — значит поле заполнено корректно. */
+/** Проверка всей формы. Ключа в результате нет - значит поле заполнено корректно. */
 export function validateCheckout(form: CheckoutForm): CheckoutErrors {
   const errors: CheckoutErrors = {};
 
   if (!checkLength(form.fullName, NAME_MIN, NAME_MAX)) {
-    errors.fullName = `Укажите имя — от ${NAME_MIN} до ${NAME_MAX} символов`;
+    errors.fullName = `Укажите имя - от ${NAME_MIN} до ${NAME_MAX} символов`;
   }
   if (!isEmailLike(form.email)) {
     errors.email = 'Проверьте адрес электронной почты';
@@ -103,10 +103,10 @@ export function validateCheckout(form: CheckoutForm): CheckoutErrors {
   }
   if (form.delivery === 'delivery') {
     if (!checkLength(form.city, 2, CITY_MAX)) {
-      errors.city = `Укажите город — от 2 до ${CITY_MAX} символов`;
+      errors.city = `Укажите город - от 2 до ${CITY_MAX} символов`;
     }
     if (!checkLength(form.address, 5, ADDRESS_MAX)) {
-      errors.address = `Укажите адрес — от 5 до ${ADDRESS_MAX} символов`;
+      errors.address = `Укажите адрес - от 5 до ${ADDRESS_MAX} символов`;
     }
   }
   if (form.comment.trim().length > COMMENT_MAX) {
@@ -116,7 +116,7 @@ export function validateCheckout(form: CheckoutForm): CheckoutErrors {
   return errors;
 }
 
-/** Первое поле с ошибкой — его и показывают пользователю при отправке. */
+/** Первое поле с ошибкой - его и показывают пользователю при отправке. */
 export function firstInvalidField(errors: CheckoutErrors): CheckoutField | undefined {
   return CHECKOUT_FIELDS.find((field) => errors[field] !== undefined);
 }
@@ -127,7 +127,7 @@ export function isCheckoutValid(form: CheckoutForm): boolean {
 
 /**
  * Снимок покупателя для заказа.
- * У самовывоза город и адрес не сохраняются, пустой комментарий — это null.
+ * У самовывоза город и адрес не сохраняются, пустой комментарий - это null.
  * Вызывается только после успешной проверки: телефон здесь уже обязателен.
  */
 export function buildCustomer(form: CheckoutForm): OrderCustomer {

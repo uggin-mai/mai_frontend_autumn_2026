@@ -38,7 +38,7 @@ export interface CatalogFilters {
   readonly query: string;
   /** Выбранные жанры, пустой список означает «любой». */
   readonly genres: readonly string[];
-  /** Нижняя и верхняя границы цены, null — не задана. */
+  /** Нижняя и верхняя границы цены, null - не задана. */
   readonly priceMin: number | null;
   readonly priceMax: number | null;
   readonly onlyInStock: boolean;
@@ -61,7 +61,7 @@ export function normalizeText(value: string): string {
     .trim();
 }
 
-/** Строка из URL или из select → ключ сортировки, чужое значение — null. */
+/** Строка из URL или из select → ключ сортировки, чужое значение - null. */
 export function normalizeSortKey(value: string): SortKey | null {
   const match = SORT_OPTIONS.find((option) => option.key === value);
   return match === undefined ? null : match.key;
@@ -130,7 +130,7 @@ export function isDefaultFilters(filters: CatalogFilters): boolean {
   return serializeFilters(filters).size === 0;
 }
 
-/** Число активных условий — показывает ссылку «Сбросить фильтры» и её назначение. */
+/** Число активных условий - показывает ссылку «Сбросить фильтры» и её назначение. */
 export function activeFilterCount(filters: CatalogFilters): number {
   return (
     (filters.query !== '' ? 1 : 0) +

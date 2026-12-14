@@ -19,7 +19,7 @@ function parsePoint(value: unknown): Point | null {
 const KEY = 'polka.test';
 
 describe('readStored', () => {
-  it('пустое хранилище — это null', () => {
+  it('пустое хранилище - это null', () => {
     expect(readStored(createMemoryStore(), KEY, parsePoint)).toBeNull();
   });
 

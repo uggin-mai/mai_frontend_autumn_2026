@@ -17,7 +17,7 @@ export const browserStorage: KeyValueStore = {
     try {
       window.localStorage.setItem(key, value);
     } catch {
-      // хранилище недоступно — состояние останется только в памяти
+      // хранилище недоступно - состояние останется только в памяти
     }
   },
   removeItem: (key) => {

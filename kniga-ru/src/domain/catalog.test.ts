@@ -131,7 +131,7 @@ describe('sortBooks', () => {
     expect(sortBooks([azbuka, bukvar], 'price-asc').map((item) => item.id)).toEqual(['azbuka', 'bukvar']);
   });
 
-  it('рейтинг и год — сверху вниз', () => {
+  it('рейтинг и год - сверху вниз', () => {
     expect(sortBooks(catalog, 'rating').map((item) => item.rating)).toEqual([4.7, 4.7, 4.6, 4.2]);
     expect(sortBooks(catalog, 'year').map((item) => item.year)).toEqual([2023, 2022, 2019, 2016]);
   });

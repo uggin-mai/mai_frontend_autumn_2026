@@ -5,7 +5,7 @@ import { loadCart, parsePersistedCart, saveCart } from './cartStorage';
 import { CART_KEY } from './keys';
 
 describe('хранилище корзины', () => {
-  it('пустое хранилище — пустая корзина', () => {
+  it('пустое хранилище - пустая корзина', () => {
     expect(loadCart(createMemoryStore())).toEqual([]);
   });
 

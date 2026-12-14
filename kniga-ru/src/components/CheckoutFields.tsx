@@ -109,7 +109,7 @@ export function CheckoutFields({ form, shown, onChange, onBlur }: CheckoutFields
       {input('email', 'Электронная почта', { type: 'email', required: true })}
       {input('phone', 'Телефон', {
         type: 'tel',
-        hint: 'Российский номер, в заказе он лежит как +79991234567',
+        hint: '',
         required: true,
       })}
 
@@ -173,7 +173,7 @@ export function CheckoutFields({ form, shown, onChange, onBlur }: CheckoutFields
       </FieldRow>
 
       <p className="checkout__errors" hidden={!CHECKOUT_FIELDS.some((field) => shown(field) !== undefined)} role="alert">
-        Проверьте отмеченные поля — заказ не отправится, пока есть ошибки
+        Проверьте отмеченные поля - заказ не отправится, пока есть ошибки
       </p>
     </div>
   );

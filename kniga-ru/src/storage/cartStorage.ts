@@ -16,7 +16,7 @@ function parseLine(value: unknown): PersistedCartLine | null {
 }
 
 /**
- * Форма корзины в хранилище — только идентификатор и количество.
+ * Форма корзины в хранилище - только идентификатор и количество.
  * Строки не по форме отбрасываются, повтор одной книги склеивается.
  */
 export function parsePersistedCart(value: unknown): PersistedCart | null {

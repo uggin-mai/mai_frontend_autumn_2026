@@ -44,7 +44,7 @@ export function OrderPage() {
       </header>
 
       <p className="notice notice--success">
-        Заказ сохранён в этом браузере. Оплата и доставка здесь не предусмотрены — заберите книги в магазине.
+        Заказ сохранён. Оплата и доставка здесь не предусмотрены - обработаем заказ как-нибудь потом.
       </p>
 
       <div className="order__layout">
@@ -73,7 +73,7 @@ export function OrderPage() {
               ))}
             </tbody>
           </table>
-          <p className="order__note">Цены зафиксированы в момент покупки и не меняются вместе с каталогом.</p>
+          <p className="order__note">Указанные цены действительны на момент оформления заказа и не являются публичной офертой.</p>
         </section>
 
         <aside className="order__aside">
